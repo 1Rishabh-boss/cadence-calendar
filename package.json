@@ -1,0 +1,21 @@
+{
+  "name": "cadence-calendar",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Responsive calendar with a Gemini-powered voice assistant",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "node --watch --env-file-if-exists=.env server.js",
+    "test": "node --test \"test/**/*.test.js\"",
+    "typecheck": "tsc -p .",
+    "check": "npm run typecheck && npm test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3"
+  }
+}

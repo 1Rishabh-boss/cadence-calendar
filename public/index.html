@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#222c3a">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Cadence: a responsive calendar with a Gemini voice assistant.">
+  <title>Cadence — Calendar</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23059669'/%3E%3Cpath d='M9 12h14M9 17h9M9 22h6' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <!-- Installable: "Add to Home Screen" on iPad/iPhone opens Cadence full screen, without the browser bars. -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Cadence">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/theme-init.js"></script>
+  <script type="module" src="/js/app.js"></script>
+  <!-- Fetch every module in parallel instead of discovering them import by import (kept in sync by test/assets.test.js). -->
+  <link rel="modulepreload" href="/js/actions.js">
+  <link rel="modulepreload" href="/js/assistant.js">
+  <link rel="modulepreload" href="/js/calendar.js">
+  <link rel="modulepreload" href="/js/context.js">
+  <link rel="modulepreload" href="/js/date.js">
+  <link rel="modulepreload" href="/js/drag.js">
+  <link rel="modulepreload" href="/js/eventDialog.js">
+  <link rel="modulepreload" href="/js/fastPath.js">
+  <link rel="modulepreload" href="/js/fx.js">
+<link rel="modulepreload" href="/js/focus.js">
+<link rel="modulepreload" href="/js/goals.js">
+<link rel="modulepreload" href="/js/goalStats.js">
+  <link rel="modulepreload" href="/js/banner.js">
+  <link rel="modulepreload" href="/js/blip.js">
+  <link rel="modulepreload" href="/js/blipOutfits.js">
+  <link rel="modulepreload" href="/js/bucket.js">
+  <link rel="modulepreload" href="/js/dotmatrix.js">
+  <link rel="modulepreload" href="/js/habitParser.js">
+  <link rel="modulepreload" href="/js/habits.js">
+  <link rel="modulepreload" href="/js/labels.js">
+  <link rel="modulepreload" href="/js/habitStats.js">
+  <link rel="modulepreload" href="/js/memory.js">
+  <link rel="modulepreload" href="/js/parser.js">
+  <link rel="modulepreload" href="/js/recurrence.js">
+  <link rel="modulepreload" href="/js/reminders.js">
+  <link rel="modulepreload" href="/js/sample.js">
+  <link rel="modulepreload" href="/js/search.js">
+  <link rel="modulepreload" href="/js/settings.js">
+  <link rel="modulepreload" href="/js/sidebar.js">
+  <link rel="modulepreload" href="/js/store.js">
+  <link rel="modulepreload" href="/js/sync.js">
+  <link rel="modulepreload" href="/js/syncMerge.js">
+  <link rel="modulepreload" href="/js/tasks.js">
+  <link rel="modulepreload" href="/js/todos.js">
+  <link rel="modulepreload" href="/js/todoSort.js">
+  <link rel="modulepreload" href="/js/ui.js">
+  <link rel="modulepreload" href="/js/voice.js">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <defs>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+      <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 10.5a7 7 0 0 0 14 0M12 17.5v4M8.5 21.5h7"/></symbol>
+      <symbol id="i-mic-off" viewBox="0 0 24 24"><path d="m3 3 18 18M9 9v1.5a3 3 0 0 0 5.1 2.1M15 9.3V5.5a3 3 0 0 0-5.7-1.3M19 10.5a7 7 0 0 1-1.1 3.8M5 10.5a7 7 0 0 0 11 5.7M12 17.5v4M8.5 21.5h7"/></symbol>
+      <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11 3.5 12.7 8l4.5 1.7-4.5 1.8L11 16l-1.7-4.5L4.8 9.7 9.3 8z"/><path d="M18.5 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/></symbol>
+      <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></symbol>
+      <symbol id="i-calendar-plus" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18M12 13v6M9 16h6"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5s7-6.1 7-11.5a7 7 0 0 0-14 0c0 5.4 7 11.5 7 11.5z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3a6.5 6.5 0 0 1 3.5 5.7"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8.5a6 6 0 0 1 12 0c0 6.5 2.5 8.5 2.5 8.5h-17S6 15 6 8.5"/><path d="M10.2 20.5a2 2 0 0 0 3.6 0"/></symbol>
+      <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2.5 3.5 3.5L17 9.5"/><path d="M3.5 11.5V10a4 4 0 0 1 4-4h13"/><path d="m7 21.5-3.5-3.5L7 14.5"/><path d="M20.5 12.5V14a4 4 0 0 1-4 4h-13"/></symbol>
+      <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21.5V4M5 4h12.5l-2 4.2 2 4.3H5"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3.5 6h17M9 6V4h6v2M18.5 6l-.9 14a1.6 1.6 0 0 1-1.6 1.5H8a1.6 1.6 0 0 1-1.6-1.5L5.5 6M10 10.5v6M14 10.5v6"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M21.5 2.5 10.5 13.5"/><path d="M21.5 2.5 14.5 21.5l-4-8-8-4z"/></symbol>
+      <symbol id="i-history" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 3.5v5h5M12 7.5V12l3.2 2"/></symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14.5 4 9.5l5-5"/><path d="M4 9.5h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1.5 14h5M9.5 8h5M17.5 16h5"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5h.01"/></symbol>
+      <symbol id="i-grip" viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.2"/><circle cx="15" cy="6" r="1.2"/><circle cx="9" cy="12" r="1.2"/><circle cx="15" cy="12" r="1.2"/><circle cx="9" cy="18" r="1.2"/><circle cx="15" cy="18" r="1.2"/></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20.5h8.5"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7.5 18.5l-4 1 1-4z"/></symbol>
+      <symbol id="i-tasks" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m8 12 3 3 5-6"/></symbol>
+      <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></symbol>
+      <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/></symbol>
+      <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.5v12M7 10.5l5 5 5-5M4 20.5h16"/></symbol>
+      <symbol id="i-today" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/><rect x="7.5" y="13" width="4" height="4" rx="1"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></symbol>
+      <symbol id="i-habit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".6"/></symbol>
+      <symbol id="i-droplet" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/></symbol>
+      <symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></symbol>
+      <symbol id="i-run" viewBox="0 0 24 24"><circle cx="14.5" cy="4.5" r="1.8"/><path d="m6 21 3.8-5.6 3.2 2.6v3.5M5.5 11l3.2-3.4 4.3 1.1 2.4 3.3 3.1.9M13 8.7l-2.4 6.8"/></symbol>
+      <symbol id="i-lotus" viewBox="0 0 24 24"><path d="M12 20c-4 0-7.5-2.5-8.5-6 3 0 6 1.5 8.5 6zm0 0c4 0 7.5-2.5 8.5-6-3 0-6 1.5-8.5 6zm0 0c-2-2.5-2.5-6.5 0-11 2.5 4.5 2 8.5 0 11z"/></symbol>
+      <symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 5.5A2.5 2.5 0 0 0 9 4.5a3 3 0 0 0-3 3 3 3 0 0 0-1.5 5.5A3 3 0 0 0 7 18a2.5 2.5 0 0 0 5 .5zM12 5.5a2.5 2.5 0 0 1 3-1 3 3 0 0 1 3 3 3 3 0 0 1 1.5 5.5A3 3 0 0 1 17 18a2.5 2.5 0 0 1-5 .5"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></symbol>
+      <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></symbol>
+      <symbol id="i-pill" viewBox="0 0 24 24"><path d="M10.5 20.5a5 5 0 0 1-7-7l6-6a5 5 0 0 1 7 7z"/><path d="m8.5 8.5 7 7"/></symbol>
+      <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15z"/><path d="M5 19 13 11"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></symbol>
+      <symbol id="i-phone-off" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M3.5 3.5l17 17"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></symbol>
+      <symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V9M10 13h4"/></symbol>
+      <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+      <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+      <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21a6 6 0 0 0 6-6c0-4-3-6-4-9-1.5 2-2 3.5-2 5-1.5-1-2-2.5-2-3.5C8 9.5 6 12 6 15a6 6 0 0 0 6 6z"/></symbol>
+      <symbol id="i-quote" viewBox="0 0 24 24"><path d="M9.5 7H6a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h2.5v1.5A2.5 2.5 0 0 1 6 18M20 7h-3.5a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2H19v1.5a2.5 2.5 0 0 1-2.5 2.5"/></symbol>
+      <symbol id="i-focus" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V10M10 3h4M18.5 6.5l1.5-1.5"/></symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5v14l12-7z"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+      <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6M15.5 6H18v2.5"/></symbol>
+      <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+      <symbol id="i-mountain" viewBox="0 0 24 24"><path d="M2.5 20 9 8.5l4 7 2.5-3.5 6 8z"/><path d="m7.2 11.6 1.8 1.3 1.6-1.3"/><circle cx="17.5" cy="5.5" r="1.6"/></symbol>
+      <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="m21 16-5-5-8 9"/></symbol>
+      <symbol id="i-utensils" viewBox="0 0 24 24"><path d="M6 2.5v7a2 2 0 0 0 4 0v-7M8 2.5v19M17 21.5v-19c-2.2 0-4 2.4-4 6.5 0 2.6 1.4 4 4 4"/></symbol>
+      <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9.5 12 5l10 4.5-10 4.5z"/><path d="M6 11.5v5c3.5 2.6 8.5 2.6 12 0v-5M22 9.5v5"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></symbol>
+      <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M6 2.5h12M6 21.5h12M7.5 2.5c0 5 9 6 9 9.5s-9 4.5-9 9.5M16.5 2.5c0 5-9 6-9 9.5s9 4.5 9 9.5"/></symbol>
+      <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.3-2.5 3.8M12 17h.01"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="tb-left">
+        <button type="button" id="btnSidebar" class="icon-btn" aria-label="Toggle sidebar" aria-controls="sidebar" aria-expanded="true"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+        <a class="brand" href="/" aria-label="Cadence home"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Cadence</span></a>
+        <div class="seg app-tabs" id="appTabs" role="tablist" aria-label="Section">
+          <button type="button" role="tab" id="tabCalendar" data-tab="calendar" aria-label="Plan" aria-controls="main" aria-selected="true" title="Plan (C)"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><span class="tab-label">Plan</span></button>
+          <button type="button" role="tab" id="tabHabits" data-tab="habits" aria-label="Progress" aria-controls="main" aria-selected="false" tabindex="-1" title="Progress (H)"><svg class="icon" aria-hidden="true"><use href="#i-habit"/></svg><span class="tab-label">Progress</span></button>
+          <button type="button" role="tab" id="tabYear" data-tab="year" aria-label="Year" aria-controls="main" aria-selected="false" tabindex="-1" title="Year goals (G)"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg><span class="tab-label">Year</span></button>
+          <button type="button" role="tab" id="tabTodos" data-tab="todos" aria-label="Todos" aria-controls="main" aria-selected="false" tabindex="-1" title="Todos (O)"><svg class="icon" aria-hidden="true"><use href="#i-tasks"/></svg><span class="tab-label">Todos</span></button>
+          <button type="button" role="tab" id="tabFocus" data-tab="focus" aria-label="Focus" aria-controls="main" aria-selected="false" tabindex="-1" title="Focus (F)"><svg class="icon" aria-hidden="true"><use href="#i-focus"/></svg><span class="tab-label">Focus</span></button>
+          <button type="button" role="tab" id="tabBucket" data-tab="bucket" aria-label="Bucket list" aria-controls="main" aria-selected="false" tabindex="-1" title="Bucket list (L)"><svg class="icon" aria-hidden="true"><use href="#i-mountain"/></svg><span class="tab-label">Bucket list</span></button>
+        </div>
+        <button type="button" id="btnToday" class="btn btn-outline btn-today">Today</button>
+        <div class="nav-arrows">
+          <button type="button" id="btnPrev" class="icon-btn" aria-label="Previous period"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+          <button type="button" id="btnNext" class="icon-btn" aria-label="Next period"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+        </div>
+        <h1 id="rangeTitle" class="range-title" aria-live="polite"></h1>
+      </div>
+
+      <div class="tb-right">
+        <div class="search" id="search" role="search">
+          <svg class="icon search-icon" aria-hidden="true"><use href="#i-search"/></svg>
+          <label for="searchInput" class="sr-only">Search events</label>
+          <input type="search" id="searchInput" placeholder="Search events" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list">
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
+          <button type="button" class="icon-btn sm search-close" data-search-close aria-label="Close search"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+          <div id="searchResults" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+        </div>
+        <button type="button" id="btnSearchMobile" class="icon-btn only-mobile" aria-label="Search events"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></button>
+        <div class="seg view-switch" id="viewSwitch" role="group" aria-label="Calendar view">
+          <button type="button" data-view="day" aria-pressed="false"><span class="vs-long">Day</span><span class="vs-short" aria-hidden="true">D</span></button>
+          <button type="button" data-view="week" aria-pressed="true"><span class="vs-long">Week</span><span class="vs-short" aria-hidden="true">W</span></button>
+          <button type="button" data-view="month" aria-pressed="false"><span class="vs-long">Month</span><span class="vs-short" aria-hidden="true">M</span></button>
+        </div>
+        <div class="seg view-switch hview-switch" id="habitViewSwitch" role="group" aria-label="Habit tracker view">
+          <button type="button" data-hview="day" aria-label="Day view" aria-pressed="false"><span class="vs-long">Day</span><span class="vs-short" aria-hidden="true">D</span></button>
+          <button type="button" data-hview="week" aria-label="Week view" aria-pressed="true"><span class="vs-long">Week</span><span class="vs-short" aria-hidden="true">W</span></button>
+          <button type="button" data-hview="month" aria-label="Month view" aria-pressed="false"><span class="vs-long">Month</span><span class="vs-short" aria-hidden="true">M</span></button>
+          <button type="button" data-hview="quarter" aria-label="Quarter view" aria-pressed="false"><span class="vs-long">Quarter</span><span class="vs-short" aria-hidden="true">Q</span></button>
+          <button type="button" data-hview="year" aria-label="Year view" aria-pressed="false"><span class="vs-long">Year</span><span class="vs-short" aria-hidden="true">Y</span></button>
+        </div>
+        <button type="button" id="btnTheme" class="icon-btn hide-mobile" aria-label="Toggle dark mode"></button>
+        <button type="button" id="btnHelp" class="icon-btn hide-tablet" aria-label="Keyboard shortcuts"><svg class="icon" aria-hidden="true"><use href="#i-keyboard"/></svg></button>
+        <button type="button" id="btnSettings" class="icon-btn" aria-label="Settings"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg></button>
+      </div>
+    </header>
+
+    <aside id="sidebar" class="sidebar" aria-label="Calendar sidebar"></aside>
+    <div class="scrim" id="scrim" hidden></div>
+    <main id="main" class="main" tabindex="-1"></main>
+    <aside id="assistant" class="assistant" aria-labelledby="asTitle" hidden></aside>
+
+    <nav class="bottom-nav" id="bottomNav" aria-label="Primary">
+      <button type="button" data-nav="today"><svg class="icon" aria-hidden="true"><use href="#i-today"/></svg><span>Today</span></button>
+      <button type="button" data-nav="month"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><span>Month</span></button>
+      <button type="button" class="bn-mic mic-btn" data-mic aria-label="Speak your request" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg></button>
+      <button type="button" data-nav="tasks"><svg class="icon" aria-hidden="true"><use href="#i-tasks"/></svg><span>Tasks</span></button>
+      <button type="button" data-nav="assistant"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg><span>Assistant</span></button>
+    </nav>
+    <button type="button" class="fab" id="fab" aria-label="New event"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+  </div>
+
+  <div id="toasts" class="toasts"></div>
+  <div id="sr-live" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
+  <div id="modalRoot"></div>
+  <noscript><p class="noscript">Cadence needs JavaScript to run.</p></noscript>
+</body>
+</html>
